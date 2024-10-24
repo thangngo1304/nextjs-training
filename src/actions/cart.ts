@@ -3,7 +3,7 @@
 import { revalidateTag } from 'next/cache';
 
 // Service
-import { patchCart, postCart } from '@/service';
+import { httpClientCart } from '@/service';
 
 // Types
 import { ICartItem } from '@/types';
@@ -16,7 +16,10 @@ export const createCart = async (
   userId: string,
 ): Promise<{ error: string } | void> => {
   try {
-    await postCart(API_PATH.CARTS, { userId, cartItems });
+    await httpClientCart.postRequest({
+      endpoint: API_PATH.CARTS,
+      body: { userId, cartItems },
+    });
 
     revalidateTag(API_PATH.CARTS);
   } catch (error) {
@@ -29,7 +32,10 @@ export const updateMyCart = async (
   cartItems: ICartItem[],
 ): Promise<{ error: string } | void> => {
   try {
-    await patchCart(`${API_PATH.CARTS}/${cartId}`, { cartItems });
+    await httpClientCart.patchRequest({
+      endpoint: `${API_PATH.CARTS}/${cartId}`,
+      body: { cartItems },
+    });
 
     revalidateTag(API_PATH.CARTS);
   } catch (error) {

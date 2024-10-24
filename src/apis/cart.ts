@@ -1,5 +1,5 @@
 // Services
-import { getCart } from '@/service';
+import { httpClientCart } from '@/service';
 
 // Types
 
@@ -21,15 +21,14 @@ export const getCartItems = async (): Promise<{ data: ICart }> => {
 
     const endpoint = formatUrlWithQuery(API_PATH.CARTS, { userId });
 
-    const res = await getCart<ICart[]>(endpoint, {
-      next: { tags: [API_PATH.CARTS] },
+    const res = await httpClientCart.getRequest<ICart[]>({
+      endpoint,
+      configOptions: {
+        next: { tags: [API_PATH.CARTS] },
+      },
     });
 
-    const { data: carts = [] } = res || {};
-
-    const cart = carts[0] || {};
-
-    return { data: cart };
+    return { data: res[0] };
   } catch (error) {
     throw error;
   }
