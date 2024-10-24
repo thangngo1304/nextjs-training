@@ -1,5 +1,5 @@
 // Constants
-import { BASE_URL } from '@/constants';
+import { BASE_URL, SECOND_URL } from '@/constants';
 
 type TRequest = {
   endpoint: string;
@@ -87,3 +87,4 @@ class HttpClient {
 }
 
 export const httpClient = new HttpClient(BASE_URL);
+export const httpClientCart = new HttpClient(SECOND_URL);
