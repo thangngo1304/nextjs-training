@@ -57,7 +57,8 @@ export type TSignInForm = {
 export const REQUIRED_FIELDS_LOGIN = ['email', 'password'];
 export const REQUIRED_FIELDS_REGISTER = [
   'email',
-  'username',
+  'firstName',
+  'lastName',
   'password',
   'confirmPassword',
 ];

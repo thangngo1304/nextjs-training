@@ -7,11 +7,11 @@ import { OverviewSection, ProductPage } from '@/ui';
 import { FilterProduct, SkeletonProductList } from '@/components';
 
 type TProductPage = {
-  searchParams: {
+  searchParams: Promise<{
     name?: string;
     category?: string;
     id?: string;
-  };
+  }>;
 };
 
 export const metadata: Metadata = {
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     'This is the Product page in a comprehensive e-commerce web application designed to facilitate online shopping.',
 };
 
-const Product = ({ searchParams }: TProductPage) => {
-  const { name = '', category = '', id = '' } = searchParams || {};
+const Product = async ({ searchParams }: TProductPage) => {
+  const { name = '', category = '', id = '' } = (await searchParams) || {};
 
   const queryConfig = {
     name: name,

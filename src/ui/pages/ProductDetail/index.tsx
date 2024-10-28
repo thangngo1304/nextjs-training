@@ -13,14 +13,10 @@ import { getCartItems, getProductDetail } from '@/apis';
 // Constants
 
 type TProductDetail = {
-  params: {
-    id: string;
-  };
+  productId: string;
 };
 
-const ProductDetail = async ({ params }: TProductDetail) => {
-  const { id: productId } = params || {};
-
+const ProductDetail = async ({ productId }: TProductDetail) => {
   const { data: cartList } = await getCartItems();
   const { cartItems = [], id } = cartList || {};
 

@@ -34,9 +34,7 @@ import { isEnableSubmitButton } from '@/utils';
 type TAuthFormProps = {
   isPending?: boolean;
   errorMessage?: string;
-  onChange?: (value: string) => void;
   handleClearRootError?: () => void;
-  handleSubmit?: () => void;
   onSubmit: (data: TUser) => void;
 };
 
@@ -228,33 +226,32 @@ const SignUpForm = ({
           )}
         />
 
-        <>
-          <Controller
-            control={control}
-            rules={AUTH_SCHEMA.CONFIRM_PASSWORD}
-            name="confirmPassword"
-            render={({ field, fieldState: { error } }) => (
-              <InputField
-                label="Confirm password"
-                type={isShowConfirmPassword ? 'text' : 'password'}
-                variant="form"
-                rightIcon={renderPasswordIcon(
-                  isShowConfirmPassword,
-                  onShowConfirmPassword,
-                )}
-                {...field}
-                isError={!!error}
-                errorMessages={error?.message}
-                isDisabled={isSubmitting}
-                onChange={handleClearErrorMessage(
-                  'confirmPassword',
-                  !!error,
-                  field.onChange,
-                )}
-              />
-            )}
-          />
-        </>
+        <Controller
+          control={control}
+          rules={AUTH_SCHEMA.CONFIRM_PASSWORD}
+          name="confirmPassword"
+          render={({ field, fieldState: { error } }) => (
+            <InputField
+              label="Confirm password"
+              type={isShowConfirmPassword ? 'text' : 'password'}
+              variant="form"
+              rightIcon={renderPasswordIcon(
+                isShowConfirmPassword,
+                onShowConfirmPassword,
+              )}
+              {...field}
+              isError={!!error}
+              errorMessages={error?.message}
+              isDisabled={isSubmitting}
+              onChange={handleClearErrorMessage(
+                'confirmPassword',
+                !!error,
+                field.onChange,
+              )}
+            />
+          )}
+        />
+
         <Box mb={7} w="76%">
           <Text color="red" textAlign="center" py={2} h={10}>
             {errorMessage}
