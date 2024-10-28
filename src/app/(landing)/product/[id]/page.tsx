@@ -10,7 +10,7 @@ import { Suspense } from 'react';
 import { SkeletonProductDetail } from '@/components';
 
 type TProductDetailPage = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 export const generateStaticParams = async () => {
@@ -22,8 +22,9 @@ export const generateStaticParams = async () => {
 };
 
 export const generateMetadata = async ({
-  params: { id },
+  params,
 }: TProductDetailPage): Promise<Metadata> => {
+  const { id } = (await params) || {};
   const { data } = await getProductDetail(id);
 
   if (!data) {
@@ -56,13 +57,16 @@ export const generateMetadata = async ({
   };
 };
 
-const ProductDetailPage = ({ params }: TProductDetailPage) => (
-  <Box>
-    <OverviewSection title="Product detail" />
-    <Suspense fallback={<SkeletonProductDetail />}>
-      <ProductDetail params={params} />
-    </Suspense>
-  </Box>
-);
+const ProductDetailPage = async ({ params }: TProductDetailPage) => {
+  const { id } = (await params) || {};
+  return (
+    <Box>
+      <OverviewSection title="Product detail" />
+      <Suspense fallback={<SkeletonProductDetail />}>
+        <ProductDetail productId={id} />
+      </Suspense>
+    </Box>
+  );
+};
 
 export default ProductDetailPage;

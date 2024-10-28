@@ -18,16 +18,18 @@ export const metadata: Metadata = {
 // Pages
 
 type THome = {
-  searchParams: {
+  searchParams: Promise<{
     limit?: number;
     page?: string;
-  };
+  }>;
 };
 
 const Home = async ({ searchParams }: THome) => {
+  const { limit = PAGE_SIZE, page = '1' } = (await searchParams) || {};
+
   const queryConfigs = {
-    limit: (searchParams.limit = PAGE_SIZE),
-    page: (searchParams.page = '1'),
+    limit: limit,
+    page: page,
   };
 
   return (

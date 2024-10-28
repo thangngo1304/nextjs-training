@@ -52,4 +52,4 @@ export const signInWithEmail = async (payload: TSignInForm) => {
   }
 };
 
-export const logout = (): Promise<void> => signOut();
+export const logout = async (): Promise<void> => await signOut();

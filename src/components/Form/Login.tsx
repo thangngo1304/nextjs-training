@@ -38,9 +38,7 @@ import { isEnableSubmitButton } from '@/utils';
 type TAuthFormProps = {
   isPending?: boolean;
   errorMessage?: string;
-  onChange?: (value: string) => void;
   handleClearRootError?: () => void;
-  handleSubmit?: () => void;
   onSubmit: (data: TSignInForm) => void;
 };
 
